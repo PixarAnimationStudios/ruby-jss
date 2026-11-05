@@ -269,7 +269,7 @@ module Jamf
     # Looks like:
     #  {
     #    :id=>"10392",
-    #    :href=>"https://casper-int.pixar.com:8443/api/v1/packages/10392/upload/10392"
+    #    :href=>"https://jamf.host.com/api/v1/packages/10392/upload/10392"
     #    :time=>2025-09-01 12:00:00 -0700
     #  }
     # see #upload
