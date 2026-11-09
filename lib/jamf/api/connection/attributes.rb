@@ -71,8 +71,7 @@ module Jamf
 
       ##########################################
 
-      # Turn sticky-sessions on or off. If turning on, host must be a Jamf Cloud
-      # server, with a hostname ending with Jamf::Connection::JAMFCLOUD_DOMAIN
+      # Turn sticky-sessions on or off.
       #
       # @param value [Boolean] should we use a sticky session?
       #
@@ -87,7 +86,6 @@ module Jamf
         return if @sticky_session == value
 
         if value
-          # raise Jamf::UnsupportedError, 'Sticky Sessions may only be used with Jamf Cloud servers.' unless host.end_with? Jamf::Connection::JAMFCLOUD_DOMAIN
 
           @sticky_session = true
           enable_sticky_session Jamf.cnx.jp_cnx.head.headers

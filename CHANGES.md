@@ -15,6 +15,13 @@ __Please update all installations of ruby-jss to at least v1.6.0.__
 Many many thanks to actae0n of Blacksun Hackers Club for reporting this issue and providing examples of how it could be exploited.
 
 --------
+## \[5.1.1] 2026-11-10
+
+### Changed
+
+  - Sticky Sessions now recognize both possible cookie names, and can be applied to any connection. They will have no effect with on-prem servers, which do not send the required cookies.
+
+--------
 ## \[5.1.0] 2026-08-04
 
 ### Added
