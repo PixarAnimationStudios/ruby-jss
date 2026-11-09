@@ -87,7 +87,7 @@ module Jamf
         return if @sticky_session == value
 
         if value
-          raise Jamf::UnsupportedError, 'Sticky Sessions may only be used with Jamf Cloud servers.' unless host.end_with? Jamf::Connection::JAMFCLOUD_DOMAIN
+          # raise Jamf::UnsupportedError, 'Sticky Sessions may only be used with Jamf Cloud servers.' unless host.end_with? Jamf::Connection::JAMFCLOUD_DOMAIN
 
           @sticky_session = true
           enable_sticky_session Jamf.cnx.jp_cnx.head.headers

@@ -94,7 +94,8 @@ module Jamf
 
       COOKIE_HEADER = 'Cookie'.freeze
 
-      STICKY_SESSION_COOKIE_NAME = 'APBALANCEID'.freeze
+      # STICKY_SESSION_COOKIE_NAME = 'APBALANCEID'.freeze
+      STICKY_SESSION_COOKIE_NAMES = %w[jpro-ingress APBALANCEID].freeze
 
     end # module
 

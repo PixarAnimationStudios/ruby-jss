@@ -232,9 +232,9 @@ module Jamf
 
           # attribute name and value are separated by '='
           cookie_name, cookie_value = cookie_data.split('=')
-          next unless cookie_name == Jamf::Connection::STICKY_SESSION_COOKIE_NAME
+          next unless Jamf::Connection::STICKY_SESSION_COOKIE_NAMES.include? cookie_name
 
-          @sticky_session_cookie = "#{Jamf::Connection::STICKY_SESSION_COOKIE_NAME}=#{cookie_value}"
+          @sticky_session_cookie = "#{cookie_name}=#{cookie_value}"
           jp_cnx.headers[Jamf::Connection::COOKIE_HEADER] = @sticky_session_cookie
           c_cnx.headers[Jamf::Connection::COOKIE_HEADER] = @sticky_session_cookie
           return @sticky_session_cookie
