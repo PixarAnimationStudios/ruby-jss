@@ -78,17 +78,15 @@ module Jamf
       # @return [void]
       #
       def sticky_session=(value)
-        @sticky_session ||= false
+        @sticky_session = false unless defined? @sticky_session
 
         # convert boolean-y to boolean
         value = value ? true : false
-
         return if @sticky_session == value
 
         if value
-
-          @sticky_session = true
           enable_sticky_session @jp_cnx.head.headers
+          @sticky_session = true
 
         else
           @sticky_session = false
