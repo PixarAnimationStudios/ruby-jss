@@ -550,7 +550,11 @@ module Jamf
       #################################
       def parse_token_from_api_client_auth(resp)
         @token_response_body = resp.body
+        raise Jamf::AuthenticationError, 'Token Reponse Body malformed!' unless @token_response_body.is_a? Hash
+
         @token = @token_response_body[:access_token]
+        raise Jamf::AuthenticationError, 'Token Reponse Body missing access_token!' unless @token
+
         @expires = Time.now + @token_response_body[:expires_in] - 1
         @api_role_ids = @token_response_body[:scope].split(' ').map { |r| r.split(':').last }
         @valid = true
