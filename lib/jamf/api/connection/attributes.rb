@@ -88,7 +88,7 @@ module Jamf
         if value
 
           @sticky_session = true
-          enable_sticky_session Jamf.cnx.jp_cnx.head.headers
+          enable_sticky_session @jp_cnx.head.headers
 
         else
           @sticky_session = false
