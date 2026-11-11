@@ -9,7 +9,7 @@
 module Jamf
 
   # This module should be mixed in to Jamf::Computer and  Jamf::MobileDevice
-  # ang Jamf::ComputerGroup and Jamf::MobileDeviceGroup.
+  # and Jamf::ComputerGroup and Jamf::MobileDeviceGroup.
   #
   # Those must define the following constants:
   # - MDM_COMMAND_TARGET - one of :computers, :computergroups, :mobiledevices, :mobiledevicegroups
