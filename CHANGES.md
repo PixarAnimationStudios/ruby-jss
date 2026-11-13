@@ -15,11 +15,18 @@ __Please update all installations of ruby-jss to at least v1.6.0.__
 Many many thanks to actae0n of Blacksun Hackers Club for reporting this issue and providing examples of how it could be exploited.
 
 --------
-## \[5.1.1] 2026-11-10
+## \[5.1.1] 2026-11-13
 
 ### Changed
 
-  - Sticky Sessions now recognize both possible cookie names, and can be applied to any connection. They will have no effect with on-prem servers, which do not send the required cookies.
+  - Sticky Sessions improvements:
+    - Sticky sessions can be used regardless of the Jamf Pro server hostname, it doesn't need to end with 
+      'jamfcloud.com'. If the server is not a cloud server, activating sticky sessions has no effect.
+    - ruby-jss now recognizes both possible stickey-session cookie names, 'jpro-ingress' and 'APBALANCEID'
+
+### Fixed
+
+  - Sticky session cookies are retrieved from the current Jamf Pro API Connection, not the default one, which does not work for standalone connection objects.
 
 --------
 ## \[5.1.0] 2026-08-04
@@ -34,7 +41,6 @@ Many many thanks to actae0n of Blacksun Hackers Club for reporting this issue an
   - When using Zeitwerk's 'eager loading' to load the whole gem, no longer fails when it finds the unused/archived 'mdm_classic.rb' file. Thanks to @rorra for reporting this issue.
   - When using Zeitwerk's 'eager loading' to load the whole gem, no longer fails looking for the JamfProtectPlan OAPISchema, referenced by other schemas
   - Fixed occasional arg-parsing errors with `.all_names` API object class method.
-
 
 --------
 ## \[5.0.2] 2026-01-24
