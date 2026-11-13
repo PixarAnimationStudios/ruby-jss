@@ -81,7 +81,7 @@ module Jamf
         @sticky_session = false unless defined? @sticky_session
 
         # convert boolean-y to boolean
-        value = value ? true : false
+        value = !!value
         return if @sticky_session == value
 
         if value
