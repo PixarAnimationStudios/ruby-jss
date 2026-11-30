@@ -15,6 +15,15 @@ __Please update all installations of ruby-jss to at least v1.6.0.__
 Many many thanks to actae0n of Blacksun Hackers Club for reporting this issue and providing examples of how it could be exploited.
 
 --------
+## \[Unreleased] 
+
+### Added
+
+  - `Jamf::JPackage#deploy_via_mdm` now takes a `url:` parameter. Use this to provide as one-time manifest URL for the MDM deployment of this pkg, overriding the URL in the stored manifest. This is useful (and needed) when using, e.g. Signed URLs to access .pkgs stored in AWS/S3. 
+
+
+
+--------
 ## \[5.1.1] 2026-11-13
 
 ### Changed

@@ -791,12 +791,15 @@ module Jamf
     #
     # @param group_id [Integer] The id of the computer group to deploy to
     #
+    # @param url [String] a custom URL to use in the manifest, rather than that stored
+    #   with the Package object. Use this for, e.g. AWS/S3 'signed' urls
+    #
     # @param managed [Boolean] Should the installed package be managed by Jamf Pro?
     #   Defaults to false. This seems to be for App Store apps only??
     #
     # @return [Hash] the response from the server. see #deploy_response
     ##############################
-    def deploy_via_mdm(computer_ids: nil, group_id: nil, managed: false)
+    def deploy_via_mdm(computer_ids: nil, group_id: nil, url: nil, managed: false)
       raise ArgumentError, 'No computer_ids or group_id provided' unless computer_ids || group_id
       raise Jamf::MissingDataError, 'No manifest set for this package' if manifest.to_s.empty?
       raise Jamf::NoSuchItemError, 'This package has no id, it must be saved in Jamf Pro before uploading' unless exist?
@@ -807,7 +810,7 @@ module Jamf
       # manifest data for the MDMDeploy command, which is a hash.
       # hopefully some day Jamf will just use the manifest for the pkg
       mdm_manifest = {}
-      mdm_manifest['url'] = manifest_url_for_deployment(parsed_manifest)
+      mdm_manifest['url'] = url || manifest_url_for_deployment(parsed_manifest)
       mdm_manifest['hash'], mdm_manifest['hashType'] = manifest_checksum_for_deployment(parsed_manifest)
       mdm_manifest['bundleId'] = manifest_bundle_identifier_for_deployment(parsed_manifest)
       mdm_manifest['bundleVersion'] = manifest_bundle_version_for_deployment(parsed_manifest)

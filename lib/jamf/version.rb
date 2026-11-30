@@ -9,6 +9,6 @@
 module Jamf
 
   ### The version of ruby-jss
-  VERSION = '5.1.1'.freeze
+  VERSION = '5.2.0'.freeze
 
 end # module
